@@ -88,7 +88,7 @@ func Pod(pod *state.Pod_type) *PodRet {
 	content := container.NewBorder(state.Error, nil, nil, nil,
 		container.NewHSplit(left_pane, right_pane),
 	)
-
+    content.Refresh()
 	return &PodRet{
 		Content: content,
 		View:    view,

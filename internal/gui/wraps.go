@@ -149,10 +149,12 @@ func wrap_image(rect *canvas.Rectangle, img_path string) (
 		d := filepath.Join(state.Prefs["root"].(*preferences.Pref_single).Value, file)
 		thb := get_thumb(d)
 		img = canvas.NewImageFromFile(thb)
+		img.Refresh()
 		img.FillMode = canvas.ImageFillOriginal
 	} else {
 		img = new(canvas.Image)
 	}
+	
 	// not sure why this is necessary but get it wrong and the color change in rect doesn't display
 	img_border := container.NewBorder(nil, nil, nil, nil, img)
 	title := gizmo.Title("Artwork")
@@ -241,7 +243,7 @@ var Img *fyne.Container              // container for image display
 // file_radio_callback is the callback for the file radio button selection
 func file_radio_callback(value string) {
 	if value != "" {
-		rt := filepath.Join(preferences.Get_value("root"), value)
+		rt := filepath.Join(state.CWD, value)
 		thb := get_thumb(rt)
 		new_img := canvas.NewImageFromFile(thb)
 		new_img.FillMode = canvas.ImageFillOriginal
