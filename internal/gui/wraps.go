@@ -159,6 +159,7 @@ func wrap_image(rect *canvas.Rectangle, img_path string) (
 	img_stack := container.NewStack(rect, img_border)
 	img_main := container.NewBorder(title, nil, nil, nil, img_stack)
 	Img = img_stack
+	Img.Refresh()
 	return img_border, img_main
 } // wrap_image()
 
@@ -210,7 +211,7 @@ func wrap_colors(
 				color_state.Colors[color_state.Names[id]])
 			item.(*gizmo.Splatch).OnTapped = func() {
 				if file == "" {
-					return
+	//				return
 				}
 				rect.FillColor = color_state.Colors[color_state.Names[id]]
 				rect.Refresh()
@@ -351,7 +352,6 @@ func wrap_files(artwork *state.Artwork_type) *fyne.Container {
 	}
 
 	file_radio := radio_cont.Objects[0]
-	//radio_cont.
 	radio_cont.Hide()
 	if len(artwork.Instances) > 0 {		
 		radio_cont.Show()

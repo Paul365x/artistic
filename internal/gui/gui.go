@@ -43,6 +43,10 @@ func Pod(pod *state.Pod_type) *PodRet {
 	var rect *canvas.Rectangle
 	var img_wrap *fyne.Container
 	var file string
+	for p := range pod.Artwork.Instances {
+			file = p
+			break
+	}
 
 	// create image and background
 	if len(pod.Artwork.Instances) > 0 {					
@@ -54,7 +58,7 @@ func Pod(pod *state.Pod_type) *PodRet {
 		rect = canvas.NewRectangle(pod.Artwork.Instances[file].BG.BG)
 		_, img_wrap = wrap_image(rect, file)
     } else {
-		rect := canvas.NewRectangle(state.Default_color)
+		rect = canvas.NewRectangle(state.Default_color)
 		_, img_wrap = wrap_image(rect, "")
     } 
 	
