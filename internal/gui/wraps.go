@@ -160,7 +160,7 @@ func wrap_image(rect *canvas.Rectangle, img_path string) (
 	title := gizmo.Title("Artwork")
 	img_stack := container.NewStack(rect, img_border)
 	img_main := container.NewBorder(title, nil, nil, nil, img_stack)
-	Img = img_stack
+	Img = img_stack      // store this in a global to allow later refresh
 	Img.Refresh()
 	return img_border, img_main
 } // wrap_image()
@@ -238,12 +238,13 @@ type Disp_type struct {
 	Index    int
 }
 
-var Img *fyne.Container              // container for image display
+var Img *fyne.Container              // container for image display ie handle for update and refresh
 
 // file_radio_callback is the callback for the file radio button selection
 func file_radio_callback(value string) {
 	if value != "" {
-		rt := filepath.Join(state.CWD, value)
+		base := filepath.Base(value)
+		rt := filepath.Join(state.CWD, base)
 		thb := get_thumb(rt)
 		new_img := canvas.NewImageFromFile(thb)
 		new_img.FillMode = canvas.ImageFillOriginal

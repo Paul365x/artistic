@@ -23,6 +23,8 @@ import (
 	"strings"
 
 	"golang.design/x/clipboard"
+
+	"github.com/artistic/internal/state"
 )
 
 // gizmo_title returns a container surrounding text that has been styled as a heading/title
@@ -133,6 +135,38 @@ func AddTrailingSlash(path string) string {
 	return cleaned
 }
 
+type PathType string
+
+const (
+	PathEmpty   PathType = "empty"
+	PathFull    PathType = "full"
+	PathBase    PathType = "base"
+	PathPartial PathType = "partial"
+)
+
+func classifyPath(p string) PathType {
+	if p == "" {
+		return PathEmpty
+	}
+
+	// 1. Check if it's a full/absolute path
+	if filepath.IsAbs(p) {
+		return PathFull
+	}
+
+	// Clean the path to normalize trailing slashes (e.g., "folder/" -> "folder")
+	// Note: If you want "folder/" to count as partial rather than base, omit filepath.Clean.
+	cleaned := filepath.Clean(p)
+
+	// 2. Check if it's just a base name (no directory separators)
+	if filepath.Dir(cleaned) == "." && cleaned != "." && cleaned != ".." {
+		return PathBase
+	}
+
+	// 3. Otherwise, it's a partial/relative path
+	return PathPartial
+}
+
 func (p *PickRadio) Create () *fyne.Container {
 
 	// setup the widgets and their bindings
@@ -142,6 +176,8 @@ func (p *PickRadio) Create () *fyne.Container {
 
 	p.Rg = widget.NewRadioGroup(p.S, nil)
 	p.Rg.OnChanged = func(s string) {
+		base := filepath.Base(s)
+		s = filepath.Join(state.CWD, base)
 		selector.SetText(s)
 		selector.Refresh()
 		p.Change(s)
